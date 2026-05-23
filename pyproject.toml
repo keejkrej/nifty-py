@@ -1,0 +1,53 @@
+[build-system]
+requires = ["hatchling>=1.21.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "nifty"
+version = "0.1.0"
+description = "Pure Python library for graph-based image segmentation"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+    "numba>=0.59",
+    "networkx>=3.0",
+    "h5py>=3.8",
+    "pulp>=2.7",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+]
+qpbo = [
+    "thinqpbo",
+]
+z5 = [
+    "zarr>=2.14",
+]
+gurobi = [
+    "gurobipy",
+]
+cplex = [
+    "cplex",
+]
+all = [
+    "thinqpbo",
+    "zarr>=2.14",
+    "gurobipy",
+    "cplex",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/nifty"]
+
+[tool.hatch.build.targets.sdist]
+packages = ["src/nifty"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
